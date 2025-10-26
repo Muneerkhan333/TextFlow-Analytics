@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextFlow Analytics - Professional Content Analysis Platform</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --primary-start: #667eea;
+            --primary-end: #764ba2;
+            --secondary-start: #f093fb;
+            --secondary-end: #f5576c;
+            --success-start: #11998e;
+            --success-end: #38ef7d;
+            --warning-start: #fa709a;
+            --warning-end: #fee140;
+            --info-start: #4facfe;
+            --info-end: #00f2fe;
+            --dark: #1a1d29;
+            --dark-secondary: #2d3142;
+            --light: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e0;
+            --gray-600: #64748b;
+            --gray-800: #1e293b;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: rgba(226, 232, 240, 0.8);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape1 { width: 300px; height: 300px; top: 10%; left: 10%; animation-delay: 0s; }
+        .shape2 { width: 200px; height: 200px; top: 60%; right: 15%; animation-delay: 5s; }
+        .shape3 { width: 150px; height: 150px; bottom: 20%; left: 30%; animation-delay: 10s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Section */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px) saturate(180%);
+            border-radius: 24px;
+            padding: 32px 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.35);
+            animation: pulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .brand-text h1 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-text p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            color: white;
+            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            border-color: var(--primary-start);
+            color: var(--primary-start);
+        }
+
+        /* Ad Zone Top */
+        .ad-zone {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 30px;
+            border: 2px dashed var(--border-color);
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .ad-placeholder {
+            text-align: center;
+            color: var(--gray-600);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .ad-placeholder span {
+            display: block;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        /* Main Layout */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .editor-panel {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            animation: slideRight 0.6s ease-out;
+        }
+
+        @keyframes slideRight {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .panel-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .panel-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--info-start), var(--info-end));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .sample-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .sample-btn {
+            padding: 10px 18px;
+            background: var(--gray-100);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-primary);
+        }
+
+        .sample-btn:hover {
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            color: white;
+            border-color: var(--primary-start);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 450px;
+            padding: 24px;
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            font-size: 16px;
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+            resize: vertical;
+            transition: all 0.3s;
+            background: var(--gray-50);
+            color: var(--text-primary);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-start);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        /* Sidebar Stats */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .stats-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            animation: slideLeft 0.6s ease-out;
+        }
+
+        @keyframes slideLeft {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .quick-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, var(--gray-50), white);
+            padding: 20px;
+            border-radius: 16px;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-start), var(--primary-end));
+            transition: width 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-start);
+        }
+
+        .stat-item:hover::before {
+            width: 100%;
+            opacity: 0.05;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Ad Zone Sidebar */
+        .ad-sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 24px;
+            border: 2px dashed var(--border-color);
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Analysis Section */
+        .analysis-section {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+            border-bottom: 2px solid var(--gray-200);
+            overflow-x: auto;
+            padding-bottom: 0;
+        }
+
+        .tab {
+            padding: 14px 24px;
+            background: transparent;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .tab::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-start), var(--primary-end));
+            transition: width 0.3s;
+        }
+
+        .tab:hover {
+            color: var(--primary-start);
+        }
+
+        .tab.active {
+            color: var(--primary-start);
+        }
+
+        .tab.active::after {
+            width: 100%;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Metric Cards Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            color: white;
+            padding: 28px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.35);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            transition: transform 0.5s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(102, 126, 234, 0.45);
+        }
+
+        .metric-card:hover::before {
+            transform: translate(30%, 30%);
+        }
+
+        .metric-card:nth-child(2) {
+            background: linear-gradient(135deg, var(--success-start), var(--success-end));
+            box-shadow: 0 8px 24px rgba(17, 153, 142, 0.35);
+        }
+
+        .metric-card:nth-child(3) {
+            background: linear-gradient(135deg, var(--warning-start), var(--warning-end));
+            box-shadow: 0 8px 24px rgba(250, 112, 154, 0.35);
+        }
+
+        .metric-card:nth-child(4) {
+            background: linear-gradient(135deg, var(--info-start), var(--info-end));
+            box-shadow: 0 8px 24px rgba(79, 172, 254, 0.35);
+        }
+
+        .metric-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+            opacity: 0.95;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .metric-label {
+            font-size: 13px;
+            font-weight: 600;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .metric-value {
+            font-size: 40px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        /* Analysis Cards */
+        .analysis-card {
+            background: linear-gradient(135deg, var(--gray-50), white);
+            padding: 32px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            border: 2px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+        }
+
+        .analysis-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-start);
+        }
+
+        .analysis-card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-primary);
+        }
+
+        .analysis-card-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            background: var(--gray-200);
+            height: 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-start), var(--primary-end));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 20px;
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Badge Styles */
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 6px 6px 6px 0;
+            transition: all 0.3s;
+        }
+
+        .badge:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .badge-success {
+            background: linear-gradient(135deg, var(--success-start), var(--success-end));
+            color: white;
+        }
+
+        .badge-warning {
+            background: linear-gradient(135deg, var(--warning-start), var(--warning-end));
+            color: white;
+        }
+
+        .badge-danger {
+            background: linear-gradient(135deg, var(--secondary-start), var(--secondary-end));
+            color: white;
+        }
+
+        .badge-info {
+            background: linear-gradient(135deg, var(--info-start), var(--info-end));
+            color: white;
+        }
+
+        .badge-neutral {
+            background: var(--gray-200);
+            color: var(--text-primary);
+        }
+
+        /* Keyword List */
+        .keyword-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .keyword-tag {
+            background: linear-gradient(135deg, var(--gray-50), white);
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .keyword-tag:hover {
+            border-color: var(--primary-start);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .keyword-count {
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            color: white;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* Sentiment Gauge */
+        .sentiment-grid {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .sentiment-gauge {
+            text-align: center;
+        }
+
+        .gauge-circle {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.35);
+            animation: rotate 3s infinite linear;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .gauge-inner {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: rotate 3s infinite linear reverse;
+        }
+
+        .gauge-value {
+            font-size: 40px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gauge-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .sentiment-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .sentiment-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .sentiment-label {
+            width: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .sentiment-bar {
+            flex: 1;
+            height: 32px;
+            background: var(--gray-200);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .sentiment-bar-fill {
+            height: 100%;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sentiment-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        .sentiment-percent {
+            min-width: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.05));
+            border-left: 4px solid var(--info-start);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .info-box-title {
+            font-weight: 700;
+            color: var(--info-start);
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .info-box-content {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Suggestion List */
+        .suggestion-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .suggestion-list li {
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(250, 112, 154, 0.1), rgba(254, 225, 64, 0.05));
+            border-left: 4px solid var(--warning-start);
+            margin-bottom: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .suggestion-list li:hover {
+            transform: translateX(4px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                order: 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .header {
+                padding: 24px 20px;
+            }
+
+            .brand-text h1 {
+                font-size: 24px;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .editor-panel {
+                padding: 24px;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sentiment-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .tabs-container {
+                gap: 4px;
+            }
+
+            .tab {
+                padding: 12px 16px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-animation">
+        <div class="floating-shape shape1"></div>
+        <div class="floating-shape shape2"></div>
+        <div class="floating-shape shape3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="brand">
+                    <div class="logo">✦</div>
+                    <div class="brand-text">
+                        <h1>TextFlow Analytics</h1>
+                        <p>Professional Content Intelligence Platform</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="clearText()">
+                        <span>🗑️</span> Clear Text
+                    </button>
+                    <button class="btn btn-primary" onclick="exportReport()">
+                        <span>📥</span> Export Report
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Advertisement Zone -->
+        <div id="ad-zone-top" class="ad-zone">
+            <div class="ad-placeholder">
+                <span>📢</span>
+                <div>Premium Advertisement Space (728x90)</div>
+                <small style="color: var(--gray-600); margin-top: 4px; display: block;">Insert Google AdSense Code Here</small>
+            </div>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Editor Panel -->
+            <div class="editor-panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <div class="panel-icon">✍️</div>
+                        Text Editor
+                    </div>
+                </div>
+
+                <div class="sample-buttons">
+                    <button class="sample-btn" onclick="loadSample('blog')">📝 Blog Post</button>
+                    <button class="sample-btn" onclick="loadSample('business')">💼 Business</button>
+                    <button class="sample-btn" onclick="loadSample('academic')">🎓 Academic</button>
+                    <button class="sample-btn" onclick="loadSample('creative')">🎨 Creative</button>
+                    <button class="sample-btn" onclick="loadSample('marketing')">🚀 Marketing</button>
+                </div>
+
+                <textarea id="textInput" placeholder="Start typing or paste your content here for instant, comprehensive analysis...
+
+Our advanced AI-powered platform will analyze your text for readability, sentiment, tone, keywords, grammar quality, and SEO optimization.
+
+Try our sample texts above or write your own content to unlock professional insights!"></textarea>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="stats-card">
+                    <div class="panel-title" style="margin-bottom: 24px;">
+                        <div class="panel-icon">⚡</div>
+                        Quick Stats
+                    </div>
+                    <div class="quick-stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-label">Words</div>
+                            <div class="stat-value" id="wordCount">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Characters</div>
+                            <div class="stat-value" id="charCount">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Sentences</div>
+                            <div class="stat-value" id="sentenceCount">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Paragraphs</div>
+                            <div class="stat-value" id="paragraphCount">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Advertisement Zone -->
+                <div id="ad-zone-sidebar" class="ad-sidebar">
+                    <div class="ad-placeholder">
+                        <span>📢</span>
+                        <div>Advertisement Space (300x250)</div>
+                        <small style="color: var(--gray-600); margin-top: 4px; display: block;">Insert AdSense Code Here</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analysis Section -->
+        <div class="analysis-section">
+            <div class="tabs-container">
+                <button class="tab active" onclick="switchTab(event, 'overview')">📊 Overview</button>
+                <button class="tab" onclick="switchTab(event, 'readability')">📖 Readability</button>
+                <button class="tab" onclick="switchTab(event, 'sentiment')">💭 Sentiment</button>
+                <button class="tab" onclick="switchTab(event, 'keywords')">🔑 Keywords</button>
+                <button class="tab" onclick="switchTab(event, 'quality')">⭐ Quality</button>
+                <button class="tab" onclick="switchTab(event, 'seo')">🚀 SEO</button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div id="overview" class="tab-content active">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">⏱️</div>
+                        <div class="metric-label">Reading Time</div>
+                        <div class="metric-value" id="readTime">0m</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">🎤</div>
+                        <div class="metric-label">Speaking Time</div>
+                        <div class="metric-value" id="speakTime">0m</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">📏</div>
+                        <div class="metric-label">Avg Word Length</div>
+                        <div class="metric-value" id="avgWordLen">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">📐</div>
+                        <div class="metric-label">Avg Sentence</div>
+                        <div class="metric-value" id="avgSentLen">0</div>
+                    </div>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="analysis-card-title">
+                        <div class="analysis-card-icon">📈</div>
+                        Text Composition Analysis
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+                        <div>
+                            <strong style="color: var(--text-secondary); font-size: 13px; text-transform: uppercase;">Unique Words</strong>
+                            <div style="font-size: 24px; font-weight: 700; color: var(--primary-start); margin-top: 4px;" id="uniqueWords">0</div>
+                        </div>
+                        <div>
+                            <strong style="color: var(--text-secondary); font-size: 13px; text-transform: uppercase;">Lexical Density</strong>
+                            <div style="font-size: 24px; font-weight: 700; color: var(--primary-start); margin-top: 4px;" id="lexicalDensity">0%</div>
+                        </div>
+                        <div>
+                            <strong style="color: var(--text-secondary); font-size: 13px; text-transform: uppercase;">Long Words (7+ chars)</strong>
+                            <div style="font-size: 24px; font-weight: 700; color: var(--primary-start); margin-top: 4px;" id="longWords">0</div>
+                        </div>
+                        <div>
+                            <strong style="color: var(--text-secondary); font-size: 13px; text-transform: uppercase;">Complex Sentences</strong>
+                            <div style="font-size: 24px; font-weight: 700; color: var(--primary-start); margin-top: 4px;" id="complexSent">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Readability Tab -->
+            <div id="readability" class="tab-content">
+                <div class="analysis-card">
+                    <div class="analysis-card-title">
+                        <div class="analysis-card-icon">📊</div>
+                        Flesch Reading Ease Score
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="fleschBar" style="width: 0%">0</div>
+                    </div>
+                    <p id="fleschInterpret" style="margin-top: 16px; color: var(--text-secondary); font-size: 14px;"></p>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="analysis-card-title">
+                        <div class="analysis-card-icon">🎯</div>
+                        Grade Level Analysis
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                        <div>
+                            <strong style="display: block; margin-bottom: 8px; color: var(--text-secondary);">Flesch-Kincaid Grade</strong>
+                            <div class="badge badge-info" id="fkGrade">-</div>
+                        </div>
+                        <div>
+                            <strong style="display: block; margin-bottom: 8px; color: var(--text-secondary);">Gunning Fog Index</strong>
+                            <div class="badge badge-info" id="gunningFog">-</div>
+                        </div>
+                        <div>
+                            <strong style="display: block; margin-bottom: 8px; color: var(--text-secondary);">SMOG Index</strong>
+                            <div class="badge badge-info" id="smogIndex">-</div>
+                        </div>
+                        <div>
+                            <strong style="display: block; margin-bottom: 8px; color: var(--text-secondary);">ARI Score</strong>
+                            <div class="badge badge-info" id="ariScore">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-box-title">💡 Readability Recommendation</div>
+                    <div class="info-box-content" id="readabilityAdvice">Enter text to receive personalized readability recommendations.</div>
+                </div>
+            </div>
+
+            <!-- Sentiment Tab -->
+            <div id="sentiment" class="tab-content">
+                <div class="analysis-card">
+                    <div class="analysis-card-title">
+                        <div class="analysis-card-icon">🎭</div>
+                        Comprehensive Sentiment Analysis
+                    </div>
+                    <div class="sentiment-grid">
+                        <div class="sentiment-gauge">
+                            <div class="gauge-circle">
+                                <div class="gauge-inner">
+                                    <div class="gauge-value" id="sentimentScore">--</div>
+                                    <div class="gauge-label" id="sentimentLabel">Neutral</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sentiment-bars">
+                            <div class="sentiment-row">
+                                <div class="sentiment-label">😊 Positive</div>
+                                <div class="sentiment-bar">
+                                    <div class="sentiment-bar-fill" id="posBar" style="width: 0%; background: linear-gradient(90deg, var(--success-start), var(--success-end));"></div>
+                                </div>
+                                <div class="sentiment-percent" id="posPercent">0%</div>
+                            </div>
+                            <div class="sentiment-row">
+                                <div class="sentiment-label">😐 Neutral</div>
+                                <div class="sentiment-bar">
+                                    <div class="sentiment-bar-fill" id="neuBar" style="width: 0%; background: linear-gradient(90deg, #6b7280, #9ca3af);"></div>
+                                </div>
+                                <div class="sentiment-percent" id="neuPercent">0%</div>
+                            </div>
+                            <div class="sentiment-row">
+                                <div class="sentiment-label">😟 Negative</div>
+                                <div class="sentiment-bar">
+                                    <div class="sentiment-bar-fill" id="negBar" style="width: 0%; background: linear-gradient(90deg, var(--secondary-start), var(--secondary-end));"></div>
+                                </div>
+                                <div class="sentiment-percent" id="negPercent">0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="analysis-card-title">
+                        <div class="analysis-card-icon">🎨</div>
+                        Tone Classification
+                    </div>
+                    <div id="toneResults"></div>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="analysis-card-title">
+                        <div class="analysis-card-icon">😊</div>
+                        Emotion Detection
+                    </div>
+                    <div id="emotionResults"></div>
+                </div>
+            </div>
+
+            <!-- Keywords Tab -->
+            <div id="keywords" class="tab-content">
+                <div class="analysis-card">
+                    <div class="analysis-card-title">
+                        <div class="analysis-card-icon">🔑</div>
+                        Top Keywords & Phrases
+                    </div>
+                    <div class="keyword-grid" id="keywordList"></div>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="analysis-card-title">
+                        <div class="analysis-card-icon">💪</div>
+                        Power Words Detected
+                    </div>
+                    <div class="keyword-grid" id="powerWords"></div>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="analysis-card-title">
+                        <div class="analysis-card-icon">⚠️</div>
+                        Filler Words Analysis
+                    </div>
+                    <div class="keyword-grid" id="fillerWords"></div>
+                </div>
+            </div>
+
+            <!-- Quality Tab -->
+            <div id="quality" class="tab-content">
+                <div class="analysis-card">
+                    <div class="analysis-card-title">
+                        <div class="analysis-card-icon">📝</div>
+                        Writing Quality Metrics
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
+                        <div>
+                            <strong style="display: block; margin-bottom: 10px; color: var(--text-secondary);">Passive Voice</strong>
+                            <div class="badge badge-warning" id="passiveVoice">0 instances</div>
+                        </div>
+                        <div>
+                            <strong style="display: block; margin-bottom: 10px; color: var(--text-secondary);">Adverbs (-ly)</strong>
+                            <div class="badge badge-warning" id="adverbs">0 found</div>
+                        </div>
+                        <div>
+                            <strong style="display: block; margin-bottom: 10px; color: var(--text-secondary);">Transition Words</strong>
+                            <div class="badge badge-success" id="transitions">0 found</div>
+                        </div>
+                        <div>
+                            <strong style="display: block; margin-bottom: 10px; color: var(--text-secondary);">Questions</strong>
+                            <div class="badge badge-info" id="questions">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="analysis-card-title">
+                        <div class="analysis-card-icon">⚡</div>
+                        Sentence Complexity Distribution
+                    </div>
+                    <div class="sentiment-bars">
+                        <div class="sentiment-row">
+                            <div class="sentiment-label">Simple</div>
+                            <div class="sentiment-bar">
+                                <div class="sentiment-bar-fill" id="simpleBar" style="width: 0%; background: linear-gradient(90deg, var(--success-start), var(--success-end));"></div>
+                            </div>
+                            <div class="sentiment-percent" id="simplePercent">0%</div>
+                        </div>
+                        <div class="sentiment-row">
+                            <div class="sentiment-label">Compound</div>
+                            <div class="sentiment-bar">
+                                <div class="sentiment-bar-fill" id="compoundBar" style="width: 0%; background: linear-gradient(90deg, var(--warning-start), var(--warning-end));"></div>
+                            </div>
+                            <div class="sentiment-percent" id="compoundPercent">0%</div>
+                        </div>
+                        <div class="sentiment-row">
+                            <div class="sentiment-label">Complex</div>
+                            <div class="sentiment-bar">
+                                <div class="sentiment-bar-fill" id="complexBar" style="width: 0%; background: linear-gradient(90deg, var(--secondary-start), var(--secondary-end));"></div>
+                            </div>
+                            <div class="sentiment-percent" id="complexPercent">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="analysis-card-title">
+                        <div class="analysis-card-icon">💡</div>
+                        Professional Writing Suggestions
+                    </div>
+                    <ul class="suggestion-list" id="suggestions"></ul>
+                </div>
+            </div>
+
+            <!-- SEO Tab -->
+            <div id="seo" class="tab-content">
+                <div class="analysis-card">
+                    <div class="analysis-card-title">
+                        <div class="analysis-card-icon">🚀</div>
+                        SEO Optimization Score
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="seoScore" style="width: 0%">0%</div>
+                    </div>
+                </div>
+
+                <div class="analysis-card">
+                    <div class="analysis-card-title">
+                        <div class="analysis-card-icon">📊</div>
+                        Content Structure Analysis
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+                        <div>
+                            <strong style="display: block; margin-bottom: 10px; color: var(--text-secondary);">Paragraph Length</strong>
+                            <div class="badge" id="paraOptimal">-</div>
+                        </div>
+                        <div>
+                            <strong style="display: block; margin-bottom: 10px; color: var(--text-secondary);">Keyword Density</strong>
+                            <div class="badge badge-info" id="keyDensity">0%</div>
+                        </div>
+                        <div>
+                            <strong style="display: block; margin-bottom: 10px; color: var(--text-secondary);">Web Readability</strong>
+                            <div class="badge" id="webRead">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-box-title">💡 SEO Optimization Tips</div>
+                    <div class="info-box-content" id="seoTips"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Advertisement Zone -->
+        <div id="ad-zone-bottom" class="ad-zone">
+            <div class="ad-placeholder">
+                <span>📢</span>
+                <div>Premium Advertisement Space (728x90)</div>
+                <small style="color: var(--gray-600); margin-top: 4px; display: block;">Insert Google AdSense Code Here</small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Word dictionaries
+        const positiveWords = ['great', 'excellent', 'happy', 'wonderful', 'amazing', 'fantastic', 'good', 'best', 'love', 'perfect', 'beautiful', 'awesome', 'brilliant', 'outstanding', 'superb', 'delightful', 'enjoy', 'pleased', 'positive', 'success', 'successful', 'exciting', 'incredible', 'fabulous', 'magnificent', 'remarkable', 'spectacular', 'terrific', 'marvelous', 'splendid', 'exceptional'];
+
+        const negativeWords = ['bad', 'terrible', 'awful', 'horrible', 'poor', 'worst', 'hate', 'problem', 'issue', 'difficult', 'disappointing', 'unfortunate', 'sad', 'angry', 'frustrated', 'worse', 'negative', 'fail', 'failure', 'wrong', 'error', 'mistake', 'pathetic', 'useless', 'inadequate', 'inferior'];
+
+        const formalWords = ['therefore', 'furthermore', 'moreover', 'consequently', 'hereby', 'pursuant', 'notwithstanding', 'aforementioned', 'henceforth', 'nevertheless', 'accordingly', 'whereas', 'thus', 'thereby'];
+
+        const powerWords = ['guaranteed', 'proven', 'revolutionary', 'exclusive', 'limited', 'secret', 'instant', 'essential', 'powerful', 'ultimate', 'incredible', 'amazing', 'remarkable', 'outstanding', 'breakthrough', 'discover', 'unlock', 'master', 'transform'];
+
+        const fillerWordsDict = ['very', 'really', 'just', 'quite', 'rather', 'somewhat', 'actually', 'basically', 'literally', 'simply', 'probably', 'maybe', 'perhaps', 'almost', 'nearly'];
+
+        const transitionWords = ['however', 'therefore', 'furthermore', 'moreover', 'consequently', 'nevertheless', 'additionally', 'meanwhile', 'finally', 'firstly', 'secondly', 'similarly', 'conversely'];
+
+        const passiveIndicators = ['was', 'were', 'been', 'being', 'is', 'are', 'am'];
+
+        const sampleTexts = {
+            blog: "The future of artificial intelligence is both exciting and challenging. As we stand on the brink of unprecedented technological advancement, it's crucial to consider the implications of AI on our society. From healthcare innovations to autonomous vehicles, AI is revolutionizing every aspect of our lives. However, we must also address ethical concerns and ensure that these powerful tools are used responsibly. The key to success lies in striking a balance between innovation and regulation.",
+            
+            business: "Dear Team,\n\nI am writing to inform you about the upcoming quarterly review meeting scheduled for next Friday at 2 PM. Please prepare your departmental reports and be ready to discuss key performance indicators, challenges faced, and proposed solutions. This meeting is crucial for aligning our strategic objectives for the next quarter. Your participation and insights are highly valued. Please confirm your attendance by Wednesday.\n\nBest regards,\nManagement",
+            
+            academic: "The relationship between climate change and biodiversity loss represents one of the most pressing environmental challenges of our time. Recent empirical studies have demonstrated a significant correlation between rising global temperatures and species extinction rates. This paper examines the mechanisms through which anthropogenic climate change affects ecosystem stability, with particular emphasis on habitat degradation and phenological shifts.",
+            
+            creative: "The old lighthouse stood defiantly against the raging storm, its beacon cutting through the darkness like a sword of hope. Sarah clutched the railing, watching the waves crash against the rocks below. She had come here seeking answers, but instead found only questions swirling in her mind like the tempest around her. The wind howled its ancient song, and for a moment, she felt connected to all the lighthouse keepers who had stood in this very spot.",
+
+            marketing: "Unlock your business potential with our revolutionary platform! Experience guaranteed results in just 30 days. Join thousands of successful entrepreneurs who have transformed their companies with our proven strategies. Limited time offer: Get exclusive access to premium features absolutely free. Don't miss this incredible opportunity to dominate your market!"
+        };
+
+        let debounceTimer;
+        const textInput = document.getElementById('textInput');
+
+        textInput.addEventListener('input', () => {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(analyzeText, 300);
+        });
+
+        function loadSample(type) {
+            textInput.value = sampleTexts[type];
+            analyzeText();
+        }
+
+        function clearText() {
+            textInput.value = '';
+            analyzeText();
+        }
+
+        function switchTab(event, tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        function analyzeText() {
+            const text = textInput.value;
+            const trimmedText = text.trim();
+
+            if (!trimmedText) {
+                resetMetrics();
+                return;
+            }
+
+            const words = trimmedText.split(/\s+/).filter(w => w.length > 0);
+            const sentences = trimmedText.split(/[.!?]+/).filter(s => s.trim().length > 0);
+            const paragraphs = trimmedText.split(/\n\n+/).filter(p => p.trim().length > 0);
+            const chars = text.replace(/\s/g, '').length;
+
+            document.getElementById('wordCount').textContent = words.length;
+            document.getElementById('charCount').textContent = chars;
+            document.getElementById('sentenceCount').textContent = sentences.length;
+            document.getElementById('paragraphCount').textContent = paragraphs.length;
+
+            const readTime = Math.ceil(words.length / 200);
+            const speakTime = Math.ceil(words.length / 150);
+            document.getElementById('readTime').textContent = readTime + 'm';
+            document.getElementById('speakTime').textContent = speakTime + 'm';
+
+            const avgWordLen = words.reduce((sum, w) => sum + w.length, 0) / words.length;
+            const avgSentLen = words.length / sentences.length;
+            document.getElementById('avgWordLen').textContent = avgWordLen.toFixed(1);
+            document.getElementById('avgSentLen').textContent = avgSentLen.toFixed(1);
+
+            const uniqueWords = new Set(words.map(w => w.toLowerCase()));
+            document.getElementById('uniqueWords').textContent = uniqueWords.size;
+            
+            const lexicalDensity = (uniqueWords.size / words.length * 100).toFixed(1);
+            document.getElementById('lexicalDensity').textContent = lexicalDensity + '%';
+
+            const longWords = words.filter(w => w.length >= 7).length;
+            document.getElementById('longWords').textContent = longWords;
+
+            const complexSent = sentences.filter(s => s.split(/\s+/).length > 25).length;
+            document.getElementById('complexSent').textContent = complexSent;
+
+            calculateReadability(text, words, sentences, paragraphs);
+            analyzeSentiment(text, words);
+            analyzeKeywords(words);
+            analyzeQuality(text, words, sentences);
+            analyzeSEO(text, words, sentences, paragraphs);
+        }
+
+        function calculateReadability(text, words, sentences, paragraphs) {
+            const wordCount = words.length;
+            const sentCount = sentences.length;
+            const syllables = words.reduce((sum, word) => sum + countSyllables(word), 0);
+            
+            const flesch = 206.835 - 1.015 * (wordCount / sentCount) - 84.6 * (syllables / wordCount);
+            const fleschScore = Math.max(0, Math.min(100, flesch)).toFixed(1);
+            
+            document.getElementById('fleschBar').style.width = fleschScore + '%';
+            document.getElementById('fleschBar').textContent = fleschScore;
+
+            let interpretation = '';
+            if (fleschScore >= 90) interpretation = '✅ Very Easy to Read - 5th grade level';
+            else if (fleschScore >= 80) interpretation = '✅ Easy to Read - 6th grade level';
+            else if (fleschScore >= 70) interpretation = '✅ Fairly Easy - 7th grade level';
+            else if (fleschScore >= 60) interpretation = '⚠️ Standard - 8th-9th grade level';
+            else if (fleschScore >= 50) interpretation = '⚠️ Fairly Difficult - 10th-12th grade level';
+            else if (fleschScore >= 30) interpretation = '❌ Difficult - College level';
+            else interpretation = '❌ Very Difficult - College graduate level';
+
+            document.getElementById('fleschInterpret').textContent = interpretation;
+
+            const fkGrade = 0.39 * (wordCount / sentCount) + 11.8 * (syllables / wordCount) - 15.59;
+            document.getElementById('fkGrade').textContent = 'Grade ' + Math.max(0, fkGrade).toFixed(1);
+
+            const complexWords = words.filter(w => countSyllables(w) >= 3).length;
+            const gunning = 0.4 * ((wordCount / sentCount) + 100 * (complexWords / wordCount));
+            document.getElementById('gunningFog').textContent = gunning.toFixed(1);
+
+            const smog = 1.043 * Math.sqrt(complexWords * (30 / sentCount)) + 3.1291;
+            document.getElementById('smogIndex').textContent = smog.toFixed(1);
+
+            const chars = text.replace(/\s/g, '').length;
+            const ari = 4.71 * (chars / wordCount) + 0.5 * (wordCount / sentCount) - 21.43;
+            document.getElementById('ariScore').textContent = Math.max(0, ari).toFixed(1);
+
+            let advice = '';
+            if (fleschScore >= 70) {
+                advice = '👍 Excellent! Your text is easy to read and accessible to a wide audience. Perfect for web content and general communication.';
+            } else if (fleschScore >= 50) {
+                advice = '📚 Your text has moderate complexity. Consider simplifying for general audiences or keep it for professional/academic contexts.';
+            } else {
+                advice = '⚠️ Your text is quite complex. Consider breaking up long sentences and using simpler words to improve accessibility and engagement.';
+            }
+            document.getElementById('readabilityAdvice').textContent = advice;
+        }
+
+        function countSyllables(word) {
+            word = word.toLowerCase().replace(/[^a-z]/g, '');
+            if (word.length <= 3) return 1;
+            word = word.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '');
+            word = word.replace(/^y/, '');
+            const syllables = word.match(/[aeiouy]{1,2}/g);
+            return syllables ? syllables.length : 1;
+        }
+
+        function analyzeSentiment(text, words) {
+            const lowerWords = words.map(w => w.toLowerCase());
+            
+            let posCount = 0, negCount = 0, neuCount = 0;
+            
+            lowerWords.forEach(word => {
+                if (positiveWords.includes(word)) posCount++;
+                else if (negativeWords.includes(word)) negCount++;
+                else neuCount++;
+            });
+
+            const total = words.length;
+            const posPercent = (posCount / total * 100).toFixed(1);
+            const negPercent = (negCount / total * 100).toFixed(1);
+            const neuPercent = (neuCount / total * 100).toFixed(1);
+
+            document.getElementById('posBar').style.width = posPercent + '%';
+            document.getElementById('negBar').style.width = negPercent + '%';
+            document.getElementById('neuBar').style.width = neuPercent + '%';
+
+            document.getElementById('posPercent').textContent = posPercent + '%';
+            document.getElementById('negPercent').textContent = negPercent + '%';
+            document.getElementById('neuPercent').textContent = neuPercent + '%';
+
+            let sentiment = 'Neutral';
+            let score = posCount - negCount;
+            
+            if (score > 5) sentiment = 'Very Positive';
+            else if (score > 2) sentiment = 'Positive';
+            else if (score < -5) sentiment = 'Very Negative';
+            else if (score < -2) sentiment = 'Negative';
+
+            document.getElementById('sentimentScore').textContent = score > 0 ? '+' + score : score;
+            document.getElementById('sentimentLabel').textContent = sentiment;
+
+            const formalCount = lowerWords.filter(w => formalWords.includes(w)).length;
+            let tones = [];
+            
+            if (formalCount >= 3) tones.push('<span class="badge badge-info">📋 Formal/Professional</span>');
+            if (posCount > negCount && posCount > 5) tones.push('<span class="badge badge-success">😊 Positive/Uplifting</span>');
+            if (negCount > posCount && negCount > 5) tones.push('<span class="badge badge-danger">😟 Critical/Concerned</span>');
+            if (text.includes('?') && text.split('?').length > 3) tones.push('<span class="badge badge-warning">❓ Inquisitive</span>');
+            if (score >= -2 && score <= 2) tones.push('<span class="badge badge-neutral">😐 Neutral/Objective</span>');
+
+            document.getElementById('toneResults').innerHTML = tones.length > 0 ? tones.join(' ') : '<span class="badge badge-neutral">😐 Neutral</span>';
+
+            const emotions = [
+                { name: 'Joy', words: ['happy', 'joy', 'delightful', 'wonderful', 'love'], emoji: '😊', color: '#11998e' },
+                { name: 'Trust', words: ['reliable', 'honest', 'trustworthy', 'guaranteed'], emoji: '🤝', color: '#4facfe' },
+                { name: 'Fear', words: ['afraid', 'scary', 'worried', 'anxious', 'concern'], emoji: '😨', color: '#8b5cf6' },
+                { name: 'Surprise', words: ['amazing', 'incredible', 'unexpected', 'shocking'], emoji: '😲', color: '#fa709a' },
+                { name: 'Sadness', words: ['sad', 'unfortunate', 'disappointing', 'tragic'], emoji: '😢', color: '#6b7280' },
+                { name: 'Anger', words: ['angry', 'furious', 'outraged', 'frustrated'], emoji: '😠', color: '#f5576c' }
+            ];
+
+            let emotionHTML = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px;">';
+            emotions.forEach(emotion => {
+                const count = lowerWords.filter(w => emotion.words.includes(w)).length;
+                if (count > 0) {
+                    emotionHTML += `<div style="text-align: center; padding: 20px; background: ${emotion.color}15; border-radius: 16px; border: 2px solid ${emotion.color}40; transition: all 0.3s;">
+                        <div style="font-size: 40px; margin-bottom: 8px;">${emotion.emoji}</div>
+                        <div style="font-weight: 700; margin-bottom: 4px; color: var(--text-primary);">${emotion.name}</div>
+                        <div style="color: ${emotion.color}; font-weight: 800; font-size: 20px;">${count}</div>
+                    </div>`;
+                }
+            });
+            emotionHTML += '</div>';
+            
+            document.getElementById('emotionResults').innerHTML = emotionHTML || '<p style="color: var(--text-secondary); text-align: center; padding: 20px;">No strong emotions detected in the text.</p>';
+        }
+
+        function analyzeKeywords(words) {
+            const lowerWords = words.map(w => w.toLowerCase().replace(/[^a-z]/g, '')).filter(w => w.length > 3);
+            const stopWords = ['that', 'this', 'with', 'from', 'have', 'been', 'were', 'will', 'your', 'they', 'their', 'about', 'would', 'there', 'which', 'when', 'than', 'these', 'those', 'into', 'through'];
+            const filtered = lowerWords.filter(w => !stopWords.includes(w));
+
+            const freq = {};
+            filtered.forEach(w => freq[w] = (freq[w] || 0) + 1);
+
+            const sorted = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 10);
+            
+            let keyHTML = '';
+            sorted.forEach(([word, count]) => {
+                keyHTML += `<div class="keyword-tag">
+                    <span style="font-weight: 600;">${word}</span>
+                    <span class="keyword-count">${count}</span>
+                </div>`;
+            });
+            document.getElementById('keywordList').innerHTML = keyHTML || '<p style="color: var(--text-secondary);">No significant keywords found.</p>';
+
+            const powerFound = lowerWords.filter(w => powerWords.includes(w));
+            const uniquePower = [...new Set(powerFound)];
+            let powerHTML = '';
+            uniquePower.forEach(word => {
+                powerHTML += `<div class="keyword-tag" style="border-color: var(--success-start);">
+                    <span>💪 ${word}</span>
+                    <span class="keyword-count" style="background: linear-gradient(135deg, var(--success-start), var(--success-end));">${powerFound.filter(w => w === word).length}</span>
+                </div>`;
+            });
+            document.getElementById('powerWords').innerHTML = powerHTML || '<p style="color: var(--text-secondary);">No power words detected. Consider adding impactful vocabulary to strengthen your message.</p>';
+
+            const fillerFound = lowerWords.filter(w => fillerWordsDict.includes(w));
+            const uniqueFiller = [...new Set(fillerFound)];
+            let fillerHTML = '';
+            uniqueFiller.forEach(word => {
+                const count = fillerFound.filter(w => w === word).length;
+                fillerHTML += `<div class="keyword-tag" style="border-color: var(--warning-start); background: rgba(250, 112, 154, 0.1);">
+                    <span>⚠️ ${word}</span>
+                    <span class="keyword-count" style="background: linear-gradient(135deg, var(--warning-start), var(--warning-end));">${count}</span>
+                </div>`;
+            });
+            document.getElementById('fillerWords').innerHTML = fillerHTML || '<p style="color: var(--success-start); font-weight: 600;">✅ Excellent! No excessive filler words detected. Your writing is concise and impactful.</p>';
+        }
+
+        function analyzeQuality(text, words, sentences) {
+            const lowerWords = words.map(w => w.toLowerCase());
+            
+            const passive = sentences.filter(s => {
+                const sLower = s.toLowerCase();
+                return passiveIndicators.some(ind => sLower.includes(ind + ' ') && /ed\b/.test(sLower));
+            }).length;
+            document.getElementById('passiveVoice').textContent = passive + ' instances';
+            document.getElementById('passiveVoice').className = 'badge ' + (passive > sentences.length * 0.2 ? 'badge-danger' : 'badge-success');
+
+            const adverbs = words.filter(w => w.toLowerCase().endsWith('ly')).length;
+            document.getElementById('adverbs').textContent = adverbs + ' found';
+            document.getElementById('adverbs').className = 'badge ' + (adverbs > words.length * 0.05 ? 'badge-warning' : 'badge-success');
+
+            const transitions = lowerWords.filter(w => transitionWords.includes(w)).length;
+            document.getElementById('transitions').textContent = transitions + ' found';
+            document.getElementById('transitions').className = 'badge ' + (transitions >= sentences.length * 0.1 ? 'badge-success' : 'badge-warning');
+
+            const questions = (text.match(/\?/g) || []).length;
+            document.getElementById('questions').textContent = questions;
+
+            let simple = 0, compound = 0, complex = 0;
+            sentences.forEach(s => {
+                const commas = (s.match(/,/g) || []).length;
+                const conjunctions = /\b(and|but|or|nor|for|yet|so)\b/gi.test(s);
+                const subordinators = /\b(because|although|if|when|while|since|unless|until)\b/gi.test(s);
+
+                if (subordinators || commas >= 2) complex++;
+                else if (conjunctions || commas >= 1) compound++;
+                else simple++;
+            });
+
+            const total = sentences.length;
+            const simpleP = (simple / total * 100).toFixed(0);
+            const compoundP = (compound / total * 100).toFixed(0);
+            const complexP = (complex / total * 100).toFixed(0);
+
+            document.getElementById('simpleBar').style.width = simpleP + '%';
+            document.getElementById('compoundBar').style.width = compoundP + '%';
+            document.getElementById('complexBar').style.width = complexP + '%';
+
+            document.getElementById('simplePercent').textContent = simpleP + '%';
+            document.getElementById('compoundPercent').textContent = compoundP + '%';
+            document.getElementById('complexPercent').textContent = complexP + '%';
+
+            let suggestions = [];
+            
+            if (passive > sentences.length * 0.2) {
+                suggestions.push('🔄 Reduce passive voice usage (currently ' + passive + ' instances). Active voice creates more engaging and direct communication.');
+            }
+            if (adverbs > words.length * 0.05) {
+                suggestions.push('✂️ Consider reducing adverb usage (' + adverbs + ' -ly words found). Replace them with stronger, more precise verbs.');
+            }
+            if (transitions < sentences.length * 0.1) {
+                suggestions.push('🔗 Add more transition words to improve text flow and logical connections between ideas.');
+            }
+            const longSentences = sentences.filter(s => s.split(/\s+/).length > 30).length;
+            if (longSentences > sentences.length * 0.2) {
+                suggestions.push('📏 Break up long sentences (30+ words) into shorter ones for better readability and comprehension.');
+            }
+            if (questions === 0 && words.length > 200) {
+                suggestions.push('❓ Consider adding rhetorical questions to engage readers and encourage active thinking.');
+            }
+
+            if (suggestions.length === 0) {
+                suggestions.push('✅ Outstanding! Your writing quality is excellent. Keep up the great work!');
+            }
+
+            document.getElementById('suggestions').innerHTML = suggestions.map(s => `<li>${s}</li>`).join('');
+        }
+
+        function analyzeSEO(text, words, sentences, paragraphs) {
+            let score = 0;
+            const tips = [];
+
+            if (words.length >= 300 && words.length <= 2000) {
+                score += 20;
+            } else {
+                tips.push('📝 Aim for 300-2000 words for optimal SEO performance and user engagement.');
+            }
+
+            const avgParaLength = paragraphs.reduce((sum, p) => sum + p.split(/\s+/).length, 0) / paragraphs.length;
+            if (avgParaLength <= 150) {
+                score += 20;
+                document.getElementById('paraOptimal').textContent = '✅ Optimal';
+                document.getElementById('paraOptimal').className = 'badge badge-success';
+            } else {
+                tips.push('📐 Keep paragraphs under 150 words for better web readability and mobile experience.');
+                document.getElementById('paraOptimal').textContent = '⚠️ Too Long';
+                document.getElementById('paraOptimal').className = 'badge badge-warning';
+            }
+
+            const flesch = 206.835 - 1.015 * (words.length / sentences.length) - 84.6 * (words.reduce((sum, w) => sum + countSyllables(w), 0) / words.length);
+            if (flesch >= 60) {
+                score += 20;
+                document.getElementById('webRead').textContent = '✅ Good';
+                document.getElementById('webRead').className = 'badge badge-success';
+            } else {
+                tips.push('📖 Improve readability score (currently low) by using shorter sentences and simpler words.');
+                document.getElementById('webRead').textContent = '⚠️ Needs Work';
+                document.getElementById('webRead').className = 'badge badge-warning';
+            }
+
+            const avgSentLength = words.length / sentences.length;
+            if (avgSentLength <= 20) {
+                score += 20;
+            } else {
+                tips.push('✂️ Shorten sentences to 20 words or less for optimal web content consumption.');
+            }
+
+            const hasSubheadings = paragraphs.length >= 3;
+            if (hasSubheadings) {
+                score += 20;
+            } else {
+                tips.push('🏷️ Break content into sections with clear subheadings (H2, H3 tags) for better structure and SEO.');
+            }
+
+            const topWord = words.map(w => w.toLowerCase()).reduce((acc, w) => {
+                acc[w] = (acc[w] || 0) + 1;
+                return acc;
+            }, {});
+            const maxFreq = Math.max(...Object.values(topWord));
+            const density = (maxFreq / words.length * 100).toFixed(2);
+            document.getElementById('keyDensity').textContent = density + '%';
+
+            if (density >= 1 && density <= 3) {
+                score += 20;
+            } else if (density > 3) {
+                tips.push('⚠️ Keyword density too high (' + density + '%). Risk of keyword stuffing penalty. Aim for 1-3%.');
+            } else {
+                tips.push('🎯 Consider focusing on 1-3% keyword density for better SEO without over-optimization.');
+            }
+
+            document.getElementById('seoScore').style.width = score + '%';
+            document.getElementById('seoScore').textContent = score + '%';
+
+            if (tips.length === 0) {
+                tips.push('🎉 Excellent! Your content is exceptionally well-optimized for SEO. Great job!');
+            }
+
+            document.getElementById('seoTips').innerHTML = '<ul style="margin: 0; padding-left: 20px;">' + 
+                tips.map(tip => `<li style="margin-bottom: 8px;">${tip}</li>`).join('') + '</ul>';
+        }
+
+        function resetMetrics() {
+            document.getElementById('wordCount').textContent = '0';
+            document.getElementById('charCount').textContent = '0';
+            document.getElementById('sentenceCount').textContent = '0';
+            document.getElementById('paragraphCount').textContent = '0';
+            document.getElementById('readTime').textContent = '0m';
+            document.getElementById('speakTime').textContent = '0m';
+            document.getElementById('avgWordLen').textContent = '0';
+            document.getElementById('avgSentLen').textContent = '0';
+            document.getElementById('uniqueWords').textContent = '0';
+            document.getElementById('lexicalDensity').textContent = '0%';
+            document.getElementById('longWords').textContent = '0';
+            document.getElementById('complexSent').textContent = '0';
+            
+            document.getElementById('fleschBar').style.width = '0%';
+            document.getElementById('fleschBar').textContent = '0';
+            document.getElementById('fleschInterpret').textContent = '';
+            document.getElementById('fkGrade').textContent = '-';
+            document.getElementById('gunningFog').textContent = '-';
+            document.getElementById('smogIndex').textContent = '-';
+            document.getElementById('ariScore').textContent = '-';
+            document.getElementById('readabilityAdvice').textContent = 'Enter text to receive personalized readability recommendations.';
+            
+            document.getElementById('sentimentScore').textContent = '--';
+            document.getElementById('sentimentLabel').textContent = 'Neutral';
+            document.getElementById('posBar').style.width = '0%';
+            document.getElementById('neuBar').style.width = '0%';
+            document.getElementById('negBar').style.width = '0%';
+            document.getElementById('posPercent').textContent = '0%';
+            document.getElementById('neuPercent').textContent = '0%';
+            document.getElementById('negPercent').textContent = '0%';
+            document.getElementById('toneResults').innerHTML = '<span class="badge badge-neutral">😐 Neutral</span>';
+            document.getElementById('emotionResults').innerHTML = '<p style="color: var(--text-secondary); text-align: center;">No emotions detected.</p>';
+            
+            document.getElementById('keywordList').innerHTML = '<p style="color: var(--text-secondary);">No keywords to display.</p>';
+            document.getElementById('powerWords').innerHTML = '<p style="color: var(--text-secondary);">No power words detected.</p>';
+            document.getElementById('fillerWords').innerHTML = '<p style="color: var(--text-secondary);">No filler words detected.</p>';
+            
+            document.getElementById('passiveVoice').textContent = '0 instances';
+            document.getElementById('adverbs').textContent = '0 found';
+            document.getElementById('transitions').textContent = '0 found';
+            document.getElementById('questions').textContent = '0';
+            document.getElementById('simpleBar').style.width = '0%';
+            document.getElementById('compoundBar').style.width = '0%';
+            document.getElementById('complexBar').style.width = '0%';
+            document.getElementById('simplePercent').textContent = '0%';
+            document.getElementById('compoundPercent').textContent = '0%';
+            document.getElementById('complexPercent').textContent = '0%';
+            document.getElementById('suggestions').innerHTML = '<li>Enter text to receive professional writing suggestions.</li>';
+            
+            document.getElementById('seoScore').style.width = '0%';
+            document.getElementById('seoScore').textContent = '0%';
+            document.getElementById('paraOptimal').textContent = '-';
+            document.getElementById('keyDensity').textContent = '0%';
+            document.getElementById('webRead').textContent = '-';
+            document.getElementById('seoTips').innerHTML = '<p style="color: var(--text-secondary);">Enter text to see SEO optimization tips.</p>';
+        }
+
+        function exportReport() {
+            const text = textInput.value.trim();
+            if (!text) {
+                alert('⚠️ Please enter some text before exporting the report.');
+                return;
+            }
+
+            const report = generateReport();
+            const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'textflow-analytics-report-' + new Date().toISOString().slice(0,10) + '.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function generateReport() {
+            const timestamp = new Date().toLocaleString();
+            
+            return `
+╔══════════════════════════════════════════════════════════════╗
+║              TEXTFLOW ANALYTICS - FULL REPORT                ║
+║          Professional Content Intelligence Platform          ║
+╚══════════════════════════════════════════════════════════════╝
+
+Generated: ${timestamp}
+
+────────────────────────────────────────────────────────────────
+📊 BASIC METRICS
+────────────────────────────────────────────────────────────────
+Words:              ${document.getElementById('wordCount').textContent}
+Characters:         ${document.getElementById('charCount').textContent}
+Sentences:          ${document.getElementById('sentenceCount').textContent}
+Paragraphs:         ${document.getElementById('paragraphCount').textContent}
+Reading Time:       ${document.getElementById('readTime').textContent}
+Speaking Time:      ${document.getElementById('speakTime').textContent}
+Avg Word Length:    ${document.getElementById('avgWordLen').textContent}
+Avg Sentence:       ${document.getElementById('avgSentLen').textContent} words
+
+────────────────────────────────────────────────────────────────
+📖 READABILITY ANALYSIS
+────────────────────────────────────────────────────────────────
+Flesch Reading Ease:    ${document.getElementById('fleschBar').textContent}
+Flesch-Kincaid Grade:   ${document.getElementById('fkGrade').textContent}
+Gunning Fog Index:      ${document.getElementById('gunningFog').textContent}
+SMOG Index:             ${document.getElementById('smogIndex').textContent}
+ARI Score:              ${document.getElementById('ariScore').textContent}
+
+Interpretation: ${document.getElementById('fleschInterpret').textContent}
+Advice: ${document.getElementById('readabilityAdvice').textContent}
+
+────────────────────────────────────────────────────────────────
+💭 SENTIMENT ANALYSIS
+────────────────────────────────────────────────────────────────
+Overall Sentiment:  ${document.getElementById('sentimentLabel').textContent}
+Sentiment Score:    ${document.getElementById('sentimentScore').textContent}
+
+Positive:   ${document.getElementById('posPercent').textContent}
+Neutral:    ${document.getElementById('neuPercent').textContent}
+Negative:   ${document.getElementById('negPercent').textContent}
+
+────────────────────────────────────────────────────────────────
+⭐ QUALITY METRICS
+────────────────────────────────────────────────────────────────
+Passive Voice:      ${document.getElementById('passiveVoice').textContent}
+Adverbs (-ly):      ${document.getElementById('adverbs').textContent}
+Transition Words:   ${document.getElementById('transitions').textContent}
+Questions:          ${document.getElementById('questions').textContent}
+
+Sentence Complexity:
+  Simple:       ${document.getElementById('simplePercent').textContent}
+  Compound:     ${document.getElementById('compoundPercent').textContent}
+  Complex:      ${document.getElementById('complexPercent').textContent}
+
+────────────────────────────────────────────────────────────────
+🚀 SEO OPTIMIZATION
+────────────────────────────────────────────────────────────────
+SEO Score:              ${document.getElementById('seoScore').textContent}
+Paragraph Length:       ${document.getElementById('paraOptimal').textContent}
+Keyword Density:        ${document.getElementById('keyDensity').textContent}
+Web Readability:        ${document.getElementById('webRead').textContent}
+
+────────────────────────────────────────────────────────────────
+📝 TEXT COMPOSITION
+────────────────────────────────────────────────────────────────
+Unique Words:       ${document.getElementById('uniqueWords').textContent}
+Lexical Density:    ${document.getElementById('lexicalDensity').textContent}
+Long Words (7+):    ${document.getElementById('longWords').textContent}
+Complex Sentences:  ${document.getElementById('complexSent').textContent}
+
+────────────────────────────────────────────────────────────────
+                    END OF REPORT
+────────────────────────────────────────────────────────────────
+
+Generated by TextFlow Analytics
+Professional Content Intelligence Platform
+© ${new Date().getFullYear()} - All Rights Reserved
+`;
+        }
+
+        // Initialize
+        analyzeText();
+    </script>
+</body>
+</html>
